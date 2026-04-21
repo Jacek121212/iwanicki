@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Konfiguracja Premium</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: #f7f7f9;
+            color: #1d1d1f;
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            width: 100vw;
+            overflow: hidden;
+        }
+
+        header {
+            text-align: center;
+            font-size: 1.5rem;
+            font-weight: 300;
+            letter-spacing: 4px;
+            padding: 30px 0 10px 0;
+            text-transform: uppercase;
+            color: #86868b;
+        }
+
+        nav {
+            display: flex;
+            justify-content: center;
+            gap: 50px;
+            padding: 20px 40px 30px 40px;
+            z-index: 10;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+            cursor: pointer;
+            width: 140px;
+        }
+
+        .thumb {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            background-size: cover;
+            background-position: center;
+            background-color: #e5e5ea;
+            border: 3px solid #ffffff;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+            transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        .nav-item span {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #86868b;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .nav-item:hover .thumb {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-item:hover span {
+            color: #1d1d1f;
+        }
+
+        .nav-item.active .thumb {
+            border-color: #1d1d1f;
+            transform: scale(1.15);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .nav-item.active span {
+            color: #1d1d1f;
+            font-weight: 700;
+            transform: scale(1.05);
+        }
+
+        main {
+            flex-grow: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 0 50px 50px 50px;
+            overflow: hidden;
+        }
+
+        .display-area {
+            width: 100%;
+            height: 100%;
+            background-color: #ffffff;
+            border-radius: 30px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.03);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px;
+        }
+
+        img.main-photo {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            opacity: 1;
+            transition: opacity 0.4s ease-in-out;
+        }
+
+        img.main-photo.faded {
+            opacity: 0;
+        }
+    </style>
+</head>
+<body>
+
+    <header>Konfiguracja</header>
+
+    <nav id="navigation">
+        <div class="nav-item active" data-img="prz.webp">
+            <div class="thumb" style="background-image: url('prz.jpg');"></div>
+            <span>Przód</span>
+        </div>
+        <div class="nav-item" data-img="pr.webp">
+            <div class="thumb" style="background-image: url('pr.jpg');"></div>
+            <span>Prąd / Ładowanie</span>
+        </div>
+        <div class="nav-item" data-img="tyl.webp">
+            <div class="thumb" style="background-image: url('tyl.jpg');"></div>
+            <span>Tył</span>
+        </div>
+        <div class="nav-item" data-img="wys.webp">
+            <div class="thumb" style="background-image: url('wys.jpg');"></div>
+            <span>Wysunięta</span>
+        </div>
+        <div class="nav-item" data-img="wym.webp">
+            <div class="thumb" style="background-image: url('wym.jpg');"></div>
+            <span>Wymiary</span>
+        </div>
+    </nav>
+
+    <main>
+        <div class="display-area">
+            <img id="viewer" class="main-photo" src="prz.webp" alt="Widok produktu">
+        </div>
+    </main>
+
+    <script>
+        const navItems = document.querySelectorAll('.nav-item');
+        const viewer = document.getElementById('viewer');
+
+        navItems.forEach(item => {
+            item.addEventListener('click', () => {
+                if (item.classList.contains('active')) {
+                    return;
+                }
+
+                navItems.forEach(nav => nav.classList.remove('active'));
+                
+                item.classList.add('active');
+
+                const targetImage = item.getAttribute('data-img');
+
+                viewer.classList.add('faded');
+
+                setTimeout(() => {
+                    viewer.src = targetImage;
+                }, 400);
+            });
+        });
+
+        viewer.addEventListener('load', () => {
+            viewer.classList.remove('faded');
+        });
+    </script>
+
+</body>
+</html>
